@@ -1,3 +1,4 @@
+# plumb deterministic CPU-only CI (Ubuntu, Python 3.12, Slang cross-API + arch-guard)
 name: plumb CPU CI
 
 on:
