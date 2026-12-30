@@ -8,6 +8,27 @@
 
 ---
 
+## Visual Showcase (100% Procedural GPU Renders)
+
+All images below are **unretouched GPU renders** generated directly by this repository on **Apple M4 Pro (Metal)** using **100% procedural Slang shaders & geometry** with **0 input PNG textures**.
+
+### Core Procedural Assets & `.mat.pipe` / `F_v4` Materials
+
+| Procedural Rooster — 3/4 View (Core) | Procedural Rooster — Head & Plumage Close-up (Core) |
+| :---: | :---: |
+| ![Procedural rooster 3/4 view](docs/assets/rooster_3q.jpg) | ![Procedural rooster head close-up](docs/assets/rooster_closeup.jpg) |
+| *`bench/cases/fauna/210_rooster_360_audit.pipe` rendered via `target/bob-metal` (Apple M4 Pro, Metal ray tracing, 64 spp, 55.3k tris, 0 input textures). Integrates 8 procedural avian Slang shaders (`tools/slang/proc_plumage_avian.slang`): comb/wattle skin pores, horn beak, silky hackles, iridescent sickle tail, layered coverts, and scutellate podotheca.* | *Close-up of the same procedural rooster asset (Apple M4 Pro, Metal, 64 spp, 0 input textures) showing procedural comb papillae, recessed eye/eyelids, keratin beak, and micro-barb hackle plumage shading.* |
+
+![Procedural PBR material archetypes grid](docs/assets/materials_fv4_grid.jpg)
+*Core `.mat.pipe` / `F_v4` procedural PBR material showcase cooked on **Apple M4 Pro (Metal, 0 input PNG textures)** via `./plumb cook --showcase`: Granite & Moss (`granite.slang`), Oak Bark & Moss (`tree_bark.slang`), Desert Sand Dune (`dry_sand_dune.slang`), Rooster Hackle (`avian_hackle_saddle.slang`), Wet Iridescent Scales (`fish_scales.slang`), and Curled Wool Fleece (`fur_wool_curled.slang`).*
+
+### Experimental Research PoC (`research/surface-poc/forest/`)
+
+![Forest understory research PoC](docs/assets/forest_understory_poc.jpg)
+*Experimental research proof-of-concept (`research/surface-poc/forest/forest_bench.py`, Apple M4 Pro, Metal, 100% procedural Slang bark/foliage/ground/understory shaders, 0 input textures). Included strictly as a scene-scale material composition study—not a production terrain engine.*
+
+---
+
 ## Scope & Architecture
 
 `plumb` focuses on **procedural 3D assets and GPU-authored PBR materials**:
