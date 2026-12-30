@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/assets/plumb-banner.jpg" alt="plumb — Procedural GPU Material & Asset Engine in Slang" width="100%"></p>
+
 # plumb
 
 [![plumb CPU CI](https://github.com/SouzaRodrigo61/plumb/actions/workflows/ci.yml/badge.svg)](https://github.com/SouzaRodrigo61/plumb/actions/workflows/ci.yml)
@@ -10,7 +12,7 @@
 
 ## Visual Showcase (100% Procedural GPU Renders)
 
-All images below are **unretouched GPU renders** generated directly by this repository on **Apple M4 Pro (Metal)** using **100% procedural Slang shaders & geometry** with **0 input PNG textures**.
+Unlike the repository header banner above (project brand artwork), all images in this section are **unretouched GPU renders** generated directly by this repository on **Apple M4 Pro (Metal)** using **100% procedural Slang shaders & geometry** with **0 input PNG textures**.
 
 ### Core Procedural Assets & `.mat.pipe` / `F_v4` Materials
 
