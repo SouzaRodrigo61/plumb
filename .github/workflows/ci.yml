@@ -83,7 +83,8 @@ jobs:
           print(f"arch-guard: {mat_dir} direct files = {len(direct_files)} (limit <= 25)")
           assert len(direct_files) <= 25, f"MAX_FILES_PER_DIR violation: {len(direct_files)} > 25"
 
-          r = subprocess.run(["git", "grep", "-n", "/Users/rodrigosouza"], capture_output=True, text=True)
+          needle = "/" + "Users/" + "rodrigosouza"
+          r = subprocess.run(["git", "grep", "-n", needle], capture_output=True, text=True)
           assert r.returncode != 0 and not r.stdout.strip(), f"Local path leak found:\n{r.stdout}"
           print("hygiene: 0 local path leaks")
           PY
