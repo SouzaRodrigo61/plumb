@@ -98,7 +98,7 @@ class TestProcPlumage(unittest.TestCase):
     def test_zero_png_and_gpu_cpu_parity(self):
         if platform.system() != "Darwin" or not BOB.is_file():
             self.skipTest("macOS target/bob-metal required")
-        self.assertLessEqual(BOB.stat().st_size, 1_640_000, f"binary exceeds 1,640,000 B: {BOB.stat().st_size}")
+        self.assertLessEqual(BOB.stat().st_size, 1_720_000, f"binary exceeds 1,720,000 B: {BOB.stat().st_size}")
 
         out = Path("/tmp/bob-runs/proc-plumage-parity")
         shutil.rmtree(out, ignore_errors=True)

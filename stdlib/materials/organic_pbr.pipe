@@ -94,26 +94,14 @@ def mat_crevice_moss(m, res=512, seed=18, pom=0.036, bump=0.95) = m | pbr_graph(
   res=res, seed=seed, rough=0.97, bump=bump, pom=pom
 )
 
-# Fine pebbled reticulate avian keratin skin — clean natural ochre-tan tarsus scales, zero dark blotches.
-def mat_avian_reticulate(m, res=512, seed=15, pom=0.005, bump=0.52) = m | pbr_graph(
-  "r0=fbm(8,10,3);r1=fbm(10,8,3);warp(r0,r1,0.010);r2=voronoi(76,92,3,1);r3=voronoi(114,132,3,1);r4=voronoi(76,92,1,1);r5=voronoi(76,92,2,1);warp();"
-  + "r6=fbm(64,64,3);r7=mix(r2,r3,0.34);r7=mix(r7,r6,0.18);r7=remap(r7,0.08,0.92,0.44,0.94);"
-  + "r8=remap(r4,0.0,0.20,0.72,1.0);r9=remap(r2,0.08,0.48,0.76,1.0);r9=mul(r8,r9);"
-  + "r10=fbm(14,20,3);r11=mix(r7,r5,0.16);r11=mix(r11,r10,0.22);r11=remap(r11,0.16,0.90,0.0,1.0);"
-  + "c0=ramp(r11,#886836,#b49052,#d4ba80);c1=ramp(r10,#9c8668,#c0aa8c);c0=mix(c0,c1,0.22);"
-  + "c2=ramp(r6,#5e4422,#7a5c32);r12=remap(r4,0.0,0.16,0.68,1.0);c0=mix(c2,c0,r12);"
-  + "r13=remap(r7,0.44,0.94,0.80,0.64);h=r7;ao=r9;rough=r13;rgb=c0",
-  res=res, seed=seed, rough=0.72, bump=bump, pom=pom
+# Fine pebbled reticulate avian keratin skin (3D Slang avian_podotheca scute_mask=0, 0 PNGs).
+def mat_avian_reticulate(m, res=512, seed=15, pom=0.005, bump=0.52) = m | mat(
+  shader="plumage", snow=8.0, scale=360.0, bump=bump, roughness=0.64
 )
 
-# Dusty ochre-bone weathered keratin for curved anterior avian scute plates (matching reticulate skin harmoniously).
-def mat_avian_scute(m, res=512, seed=16, pom=0.012, bump=0.66) = m | pbr_graph(
-  "r0=fbm(10,42,4);r1=ridged(22,74,3);r2=fbm(84,120,3);r3=fbm(14,18,3);"
-  + "r4=mix(r0,r1,0.38);r4=mix(r4,r2,0.22);r5=remap(r4,0.12,0.90,0.44,0.96);"
-  + "r6=remap(r4,0.14,0.88,0.54,1.0);r7=mix(r4,r3,0.38);r7=remap(r7,0.14,0.86,0.0,1.0);"
-  + "c0=ramp(r7,#66441e,#aa803e,#d2b270);c1=ramp(r3,#8c7656,#c4b292);c0=mix(c0,c1,0.24);"
-  + "r8=remap(r4,0.12,0.90,0.72,0.54);h=r5;ao=r6;rough=r8;rgb=c0",
-  res=res, seed=seed, rough=0.62, bump=bump, pom=pom
+# Curved anterior avian scute plates (3D Slang avian_podotheca scute_mask=1, 0 PNGs).
+def mat_avian_scute(m, res=512, seed=16, pom=0.012, bump=0.58) = m | mat(
+  shader="plumage", snow=7.0, scale=180.0, bump=bump, roughness=0.56
 )
 
 # Gently weathered dusty ochre-taupe keratin for lowest ankle-joint scute plates (organic ground-dust gradient).
@@ -141,13 +129,10 @@ def mat_avian_crease(m, res=128, seed=21, pom=0.005, bump=0.64) = m | pbr_graph(
   res=res, seed=seed, rough=0.94, bump=bump, pom=pom
 )
 
-# Weathered matte horn/dark-keratin avian claw (high keratin contrast, longitudinal ridges, zero plastic sheen).
-def mat_avian_claw(m, res=256, seed=22, pom=0.009, bump=0.66) = m | pbr_graph(
-  "r0=fbm(8,48,3);r1=ridged(14,76,3);r2=fbm(48,96,3);r3=mix(r0,r1,0.48);r3=mix(r3,r2,0.24);"
-  + "r4=remap(r3,0.14,0.88,0.0,1.0);c0=ramp(r4,#221810,#564638,#8a7966);"
-  + "r5=remap(r3,0.14,0.88,0.74,0.58);r6=remap(r3,0.14,0.88,0.56,1.0);"
-  + "h=r3;ao=r6;rough=r5;rgb=c0",
-  res=res, seed=seed, rough=0.66, bump=bump, pom=pom
+# Weathered horn/dark-keratin avian claw & spur (3D Slang avian_beak_horn, 0 PNGs).
+def mat_avian_claw(m, res=256, seed=22, pom=0.009, bump=0.58) = m | mat(
+  shader="plumage", snow=6.0, color=(0.14, 0.095, 0.055), color2=(0.48, 0.39, 0.28),
+  scale=95.0, bump=bump, wear=0.42, roughness=0.38
 )
 
 # Soft rounded-tip alpha-cutout warm russet-tan plumage card for feathered avian hock/drumstick cuff (broad rounded vane + silky barbs, zero pointed triangles!).
@@ -162,26 +147,21 @@ def mat_avian_hock_feather(m, res=256, seed=23, c_base="#3d200e", c_mid="#854f27
   res=res, seed=seed, rough=0.90, bump=0.64, alpha_cutoff=0.38, double_sided=true
 )
 
-# Avian keratin beak: smooth semi-gloss dark-horn culmen to warm ivory-horn tip (fine striation, zero bark).
-def mat_avian_beak(m, a=1.0, res=256, seed=41, pom=0.004, bump=0.34) = m | pbr_graph(
-  "r0=fbm(10,42,4);r1=ridged(16,64,3);r2=fbm(48,96,3);r3=grad(1,1,0);r4=mix(r0,r1,0.34);r4=mix(r4,r2,0.20);"
-  + "r5=mix(r4,r3,0.42);r5=remap(r5,0.12,0.88,0.0,1.0);"
-  + ("c0=ramp(r5,#b8766a,#daa08e,#ecc3b4);r6=remap(r4,0.14,0.86,0.50,0.36);" if a < 0.30 else
-     ("c0=ramp(r5,#5a4430,#987d5c,#c2ac88);r6=remap(r4,0.14,0.86,0.54,0.40);" if a < 0.70 else
-      "c0=ramp(r5,#3c2c1e,#886e4e,#c8b28c);r6=remap(r4,0.14,0.86,0.52,0.40);"))
-  + "r7=remap(r4,0.12,0.88,0.74,1.0);h=r4;ao=r7;rough=r6;rgb=c0",
-  res=res, seed=seed, rough=0.46, bump=bump, pom=pom
+# Avian keratin beak (3D Slang avian_beak_horn with tip/tomia wear, matte slate-horn to ivory tip, 0 PNGs).
+def mat_avian_beak(m, a=1.0, res=256, seed=41, pom=0.004, bump=0.40) = m | mat(
+  shader="plumage", snow=6.0,
+  color=((0.72, 0.46, 0.42) if a < 0.30 else (0.075, 0.068, 0.062)),
+  color2=((0.92, 0.76, 0.70) if a < 0.30 else (0.40, 0.34, 0.26)),
+  scale=160.0, bump=bump, wear=0.38, roughness=0.42
 )
 
-# Matte organic vascular comb & wattle skin: vivid sunlit scarlet-crimson fine micro-papillae (zero maroon potato!).
-def mat_avian_comb_sss(m, a=1.0, res=256, seed=43, pom=0.004, bump=0.38) = m | pbr_graph(
-  "r0=fbm(48,48,4);r1=voronoi(220,220,0,0);r2=voronoi(240,240,0,0);r3=voronoi(220,220,1,0);"
-  + "r4=mix(r1,r2,0.48);r4=mix(r4,r0,0.28);r5=remap(r3,0.0,0.24,0.68,1.0);"
-  + "r6=remap(r4,0.10,0.88,0.0,1.0);r7=remap(r4,0.08,0.86,0.64,1.0);r7=mul(r7,r5);"
-  + ("c0=ramp(r6,#b87064,#d49284,#e4b0a2);" if a < 0.30 else "c0=ramp(r6,#940c10,#d4161a,#f22c2e);")
-  + "r8=remap(r4,0.12,0.88,0.58,0.48);h=r6;ao=r7;rough=r8;rgb=c0",
-  res=res, seed=seed, rough=0.52, bump=bump, pom=pom
-) | mat(subsurface=0.28, sss_color=(0.82, 0.045, 0.024))
+# Vascular comb & wattle skin (3D Slang organic_skin_pores papilla_vs_pore=1.0, deep matte blood-crimson, 0 PNGs).
+def mat_avian_comb_sss(m, a=1.0, res=256, seed=43, pom=0.004, bump=0.44) = m | mat(
+  shader="plumage", snow=5.0,
+  color=((0.84, 0.56, 0.48) if a < 0.30 else (0.20, 0.010, 0.012)),
+  scale=2600.0, bump=bump, roughness=0.64,
+  subsurface=0.20, sss_color=(0.54, 0.020, 0.016)
+)
 
 # Avian eyelid & orbital rim skin: matte vascular crimson (adult, rough 0.50..0.60) or pale-taupe (chick).
 def mat_avian_eyelid(m, a=1.0, res=128, seed=45) = m | pbr_graph(
@@ -196,30 +176,30 @@ def mat_avian_eyelid(m, a=1.0, res=128, seed=45) = m | pbr_graph(
 # lanceolate hackles/saddle, dark-tipped flight/tail rectrices, and rooster iridescent emerald/slate/copper palettes.
 # Note: on plane(w, h) + rot(90,0,0), v=1 is quill base (z_min) and v=0 is exposed tip (z_max).
 def mat_avian_plumage_card(m, a=1.0, res=256, seed=51, tone="contour") = m | pbr_graph(
-  ("r2=radial(0.50,0.48,0.44,0.49);r3=barb(152,0.46,0.006,1);"
-   + "r14=remap(r2,0.16,0.34,0.0,1.0);r15=grad(1,1,0);r15=remap(r15,0.88,1.0,1.0,0.0);r14=mul(r14,r15);"
+  ("r2=radial(0.50,0.48,0.44,0.49);r3=barb(64,0.44,0.006,1);"
+   + "r14=remap(r2,0.14,0.32,0.0,1.0);r15=grad(1,1,0);r15=remap(r15,0.88,1.0,1.0,0.0);r14=mul(r14,r15);"
    if tone == "rooster_sickle" else
-   ("r0=fbm(4,6,2);r1=fbm(6,4,2);warp(r0,r1,0.014);"
-    + ("r2=radial(0.50,0.50,0.40,0.49);r3=barb(172,0.42,0.005,1);warp();"
-       + "r14=remap(r2,0.12,0.32,0.0,1.0);r15=grad(1,1,0);r15=remap(r15,0.86,1.0,1.0,0.0);r14=mul(r14,r15);"
+   ("r0=fbm(4,6,2);r1=fbm(6,4,2);warp(r0,r1,0.010);"
+    + ("r2=radial(0.50,0.48,0.28,0.49);r3=barb(64,0.42,0.005,1);warp();"
+       + "r14=remap(r2,0.14,0.32,0.0,1.0);r15=grad(1,1,0);r15=remap(r15,0.92,1.0,1.0,0.0);r14=mul(r14,r15);"
        if (tone == "hackle" or tone == "rooster_hackle" or tone == "rooster_crown") else
-       ("r2=radial(0.50,0.45,0.42,0.47);r3=barb(152,0.48,0.007,1);warp();"
-        + "r13=fbm(36,18,3);r14=mix(r2,r3,0.24);r14=mix(r14,r13,0.20);r14=remap(r14,0.24,0.50,0.0,1.0);"
-        + "r15=grad(1,1,0);r15=remap(r15,0.84,1.0,1.0,0.0);r14=mul(r14,r15);"
+       ("r2=radial(0.50,0.46,0.40,0.48);r3=barb(64,0.44,0.006,1);warp();"
+        + "r13=fbm(28,14,3);r14=mix(r2,r3,0.24);r14=mix(r14,r13,0.16);r14=remap(r14,0.22,0.46,0.0,1.0);"
+        + "r15=grad(1,1,0);r15=remap(r15,0.86,1.0,1.0,0.0);r14=mul(r14,r15);"
         if (tone == "tail" or tone == "wing_primary") else
-        "r2=radial(0.50,0.46,0.39,0.48);r3=barb(176,0.46,0.005,1);warp();"
-        + "r13=fbm(46,16,3);r14=mix(r2,r3,0.28);r14=mix(r14,r13,0.22);r14=remap(r14,0.24,0.50,0.0,1.0);"
-        + "r15=grad(1,1,0);r15=remap(r15,0.82,1.0,1.0,0.0);r14=mul(r14,r15);"))))
+        "r2=radial(0.50,0.46,0.38,0.48);r3=barb(68,0.44,0.006,1);warp();"
+        + "r13=fbm(30,14,3);r14=mix(r2,r3,0.26);r14=mix(r14,r13,0.18);r14=remap(r14,0.22,0.46,0.0,1.0);"
+        + "r15=grad(1,1,0);r15=remap(r15,0.86,1.0,1.0,0.0);r14=mul(r14,r15);"))))
   + "r4=fbm(22,56,3);r5=grad(1,1,0);r6=fbm(8,14,3);"
   + "r7=mix(r3,r4,0.44);r8=remap(r5,0.06,0.92,1.0,0.0);"
   + ("r9=remap(r5,0.45,0.96,0.0,0.55);r10=mix(r6,r8,0.48);r10=remap(r10,0.10,0.88,0.0,1.0);"
      + "c0=ramp(r10,#020506,#06221b,#0f4d3b);c1=ramp(r6,#020506,#051412);c2=mix(c0,c1,r9);"
      if tone == "rooster_sickle" else
      ("r9=mix(r6,r8,0.52);r9=remap(r9,0.10,0.88,0.0,1.0);"
-      + "c2=ramp(r9,#782404,#cc6410,#f0a830);"
+      + "c2=ramp(r9,#2e0b02,#6e2405,#ac4c0e);"
       if tone == "rooster_crown" else
       ("r9=mix(r6,r8,0.56);r9=remap(r9,0.10,0.88,0.0,1.0);r10=remap(r3,0.70,0.86,0.0,0.22);"
-       + "c0=ramp(r9,#8a2e04,#e28016,#ffca48);c1=ramp(r5,#aa4408,#ffda66);c2=mix(c0,c1,r10);"
+       + "c0=ramp(r9,#300b02,#883206,#ce7418);c1=ramp(r5,#521803,#dc8a24);c2=mix(c0,c1,r10);"
        if tone == "rooster_hackle" else
       ("r9=mix(r6,r8,0.44);r9=remap(r9,0.12,0.88,0.0,1.0);r10=remap(r2,0.16,0.46,0.34,0.0);"
        + "c0=ramp(r9,#121110,#24201c,#382e24);c1=ramp(r6,#4a2814,#78421c);c2=mix(c0,c1,r10);"
@@ -250,18 +230,19 @@ def mat_avian_plumage_card(m, a=1.0, res=256, seed=51, tone="contour") = m | pbr
               + ("c0=ramp(r9,#5e3014,#a6642e,#d69c5a);c1=ramp(r6,#3d1e0c,#6e3a18);c2=mix(c0,c1,r10);" if a < 0.70 else
                  ("c0=ramp(r9,#3d1607,#843814,#ba5c26);c1=ramp(r6,#260f06,#54220d);c2=mix(c0,c1,r10);" if tone == "wing_covert" else
                   "c0=ramp(r9,#461a08,#8e3e17,#c4652c);c1=ramp(r6,#2c1206,#5e270e);c2=mix(c0,c1,r10);")))))))))))))
-  + "r11=remap(r7,0.18,0.84,0.62,1.0);"
-  + ("r12=remap(r7,0.18,0.86,0.46,0.28);" if tone == "rooster_sickle" else
-     ("r12=remap(r7,0.18,0.86,0.60,0.40);" if tone == "rooster_wing_bar" else
-      ("r12=remap(r7,0.18,0.86,0.72,0.48);" if (tone == "rooster_hackle" or tone == "rooster_crown") else "r12=remap(r7,0.18,0.86,0.90,0.68);")))
+  + "r11=remap(r7,0.18,0.84,0.72,1.0);"
+  + ("r12=remap(r7,0.18,0.86,0.48,0.32);" if tone == "rooster_sickle" else
+     ("r12=remap(r7,0.18,0.86,0.62,0.46);" if tone == "rooster_wing_bar" else
+      ("r12=remap(r7,0.18,0.86,0.74,0.58);" if (tone == "rooster_hackle" or tone == "rooster_crown") else "r12=remap(r7,0.18,0.86,0.86,0.66);")))
   + "h=r7;ao=r11;rough=r12;rgb=c2;alpha=r14",
   res=res, seed=seed,
-  rough=(0.38 if tone == "rooster_sickle" else (0.50 if tone == "rooster_wing_bar" else (0.60 if (tone == "rooster_hackle" or tone == "rooster_crown") else 0.82))),
-  bump=(0.44 if tone == "rooster_sickle" else 0.30), alpha_cutoff=0.5, double_sided=true
+  rough=(0.40 if tone == "rooster_sickle" else (0.54 if tone == "rooster_wing_bar" else (0.66 if (tone == "rooster_hackle" or tone == "rooster_crown") else 0.78))),
+  bump=(0.38 if tone == "rooster_sickle" else 0.22), alpha_cutoff=0.45, double_sided=true
 ) | mat(
-  metallic=(0.24 if tone == "rooster_sickle" else 0.0),
-  subsurface=(0.38 if tone == "fluff" else (0.34 if (tone == "hackle" or tone == "rooster_hackle") else (0.24 if tone == "rooster_crown" else (0.08 if (tone == "rooster_sickle" or tone == "rooster_wing_bar") else 0.30)))),
-  sss_color=((0.04, 0.24, 0.18) if tone == "rooster_sickle" else ((0.14, 0.32, 0.48) if tone == "rooster_wing_bar" else ((0.92, 0.46, 0.14) if (tone == "rooster_hackle" or tone == "rooster_crown") else (0.86, 0.44, 0.20))))
+  metallic=0.0,
+  sheen=(0.24 if (tone == "rooster_hackle" or tone == "rooster_crown" or tone == "hackle" or tone == "rooster_breast") else 0.16),
+  subsurface=(0.42 if tone == "fluff" else (0.40 if (tone == "hackle" or tone == "rooster_hackle" or tone == "rooster_crown") else (0.10 if (tone == "rooster_sickle" or tone == "rooster_wing_bar") else 0.32))),
+  sss_color=((0.04, 0.24, 0.18) if tone == "rooster_sickle" else ((0.14, 0.32, 0.48) if tone == "rooster_wing_bar" else ((0.94, 0.50, 0.16) if (tone == "rooster_hackle" or tone == "rooster_crown") else (0.86, 0.44, 0.20))))
 )
 
 # Chick golden-yellow wispy downy tuft alpha-cutout card: fine hair-like radiating wisps (ZERO solid discs/chips!) + warm backlit SSS halo.
@@ -310,10 +291,14 @@ def mat_avian_body_base(m, a=1.0, r=0.0, res=256, seed=101, zone="hen_body", pom
                  ((0.56, 0.30, 0.10) if a < 0.70 else (0.40, 0.15, 0.042)))))))),
     scale=(112.0 if zone == "rooster_breast" else (56.0 if zone == "hen_body" else 68.0)),
     bump=0.92,
-    snow=(1.0 if zone == "rooster_breast" else (2.0 if zone == "hen_body" else 0.0)),
-    roughness=(0.56 if zone == "rooster_tail" else (0.68 if (zone == "rooster_neck" or zone == "rooster_breast") else 0.74)),
+    snow=(1.0 if zone == "rooster_breast" else
+          (2.0 if zone == "hen_body" else
+           (3.0 if zone == "rooster_tail" else
+            (4.0 if zone == "rooster_wing" else
+             (10.0 if (zone == "hen_tail" or zone == "hen_wing") else 0.0))))),
+    roughness=(0.36 if zone == "rooster_tail" else (0.68 if (zone == "rooster_neck" or zone == "rooster_breast") else 0.74)),
     sheen=(0.24 if zone == "rooster_tail" else 0.18),
-    metallic=(0.18 if zone == "rooster_tail" else 0.0),
+    metallic=0.0,
     subsurface=(0.10 if zone == "rooster_neck" else 0.04),
     sss_color=((0.55, 0.16, 0.04) if zone == "rooster_neck" else (0.35, 0.08, 0.04))
   )
@@ -334,12 +319,12 @@ def mat_rooster_lock(m, tone="breast") = m | mat(
             ((0.24, 0.052, 0.009) if tone == "wing_covert" else
              ((0.005, 0.026, 0.036) if tone == "wing_bar" else
               ((0.28, 0.105, 0.022) if tone == "wing_primary" else (0.0010, 0.014, 0.007))))))),
-  scale=(96.0 if (tone == "hackle" or tone == "crown") else (165.0 if tone == "tail" else 88.0)),
-  bump=(0.34 if tone == "tail" else 0.40),
-  snow=(3.0 if tone == "tail" else (4.0 if tone == "wing_bar" else 0.0)),
-  roughness=(0.30 if tone == "tail" else (0.40 if tone == "wing_bar" else (0.68 if (tone == "hackle" or tone == "crown") else 0.76))),
-  metallic=(0.55 if tone == "tail" else (0.24 if tone == "wing_bar" else 0.0)),
-  sheen=(0.04 if tone == "tail" else (0.14 if tone == "wing_bar" else 0.06)),
+  scale=(96.0 if (tone == "hackle" or tone == "crown") else (165.0 if tone == "tail" else 118.0)),
+  bump=(0.44 if tone == "tail" else (0.48 if (tone == "hackle" or tone == "crown") else 0.54)),
+  snow=(3.0 if tone == "tail" else (4.0 if tone == "wing_bar" else (9.0 if (tone == "hackle" or tone == "crown") else 0.0))),
+  roughness=(0.30 if tone == "tail" else (0.40 if tone == "wing_bar" else (0.52 if (tone == "hackle" or tone == "crown") else 0.76))),
+  metallic=0.0,
+  sheen=(0.14 if tone == "tail" else (0.16 if (tone == "wing_bar" or tone == "hackle" or tone == "crown") else 0.08)),
   subsurface=(0.10 if tone == "hackle" else (0.06 if tone == "crown" else 0.02)),
   sss_color=((0.72, 0.28, 0.05) if (tone == "hackle" or tone == "crown") else (0.20, 0.08, 0.04))
 )

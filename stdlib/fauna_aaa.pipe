@@ -331,7 +331,7 @@ def _wg_core(a, side, r=0.0) = loft(
               + _wg_thick(a, k / 10.0, r) * (0.45 + 0.45 * cos(radians(360.0 * j / 12)))
               * (1.0 - 0.32 * max(0.0, sin(radians(360.0 * j / 12))))),
       _bd_y(a, _wg_u(a, 16.0 * k / 10.0), r),
-      _wg_zc(a, _wg_u(a, 16.0 * k / 10.0), k / 10.0, r) + _wg_h(a, k / 10.0, r) * 0.60 * sin(radians(360.0 * j / 12))
+      _wg_zc(a, _wg_u(a, 16.0 * k / 10.0), k / 10.0, r) + _wg_h(a, k / 10.0, r) * 0.44 * sin(radians(360.0 * j / 12))
     ) for j in range(12)
   ] for k in range(11)],
   closed=false
@@ -409,9 +409,9 @@ def avian_base(age=1.0, sex="hen", seed=1, a=_av_a(age), r=_av_r(_av_a(age), sex
   avian_tail_fan(age=a, sex=sex) | _mat_avian_body(a, r, seed=(seed + 103 if r > 0.5 else seed + 101), kind=(2 if r > 0.5 else 0)),
   join([_ll[0], _lr[0]]) | mat_avian_reticulate(res=(128 if r > 0.5 else 64), seed=seed + 301, pom=0.006, bump=0.58) | phys_bind("rigid", 1.0, 0.05, 0.25, "legs"),
   join([_ll[1], _lr[1]]) | mat_avian_scute(res=(128 if r > 0.5 else 64), seed=seed + 302, pom=0.014, bump=0.68) | phys_bind("rigid", 1.0, 0.05, 0.25, "legs"),
-  join([_ll[2], _lr[2]]) | mat("leg_lip", color=(0.76, 0.67, 0.50), roughness=0.56) | phys_bind("rigid", 1.0, 0.05, 0.25, "legs"),
-  join([_ll[3], _lr[3]]) | mat("leg_crease", color=(0.18, 0.12, 0.07), roughness=0.92) | phys_bind("rigid", 1.0, 0.05, 0.25, "legs"),
-  join([_ll[4], _lr[4]]) | mat("leg_claw", color=(0.45, 0.38, 0.31), roughness=0.69) | phys_bind("rigid", 1.0, 0.05, 0.25, "legs"),
+  join([_ll[2], _lr[2]]) | mat("leg_lip", color=(0.54, 0.44, 0.27), roughness=0.56) | phys_bind("rigid", 1.0, 0.05, 0.25, "legs"),
+  join([_ll[3], _lr[3]]) | mat("leg_crease", color=(0.14, 0.09, 0.04), roughness=0.92) | phys_bind("rigid", 1.0, 0.05, 0.25, "legs"),
+  join([_ll[4], _lr[4]]) | mat_avian_claw(seed=seed + 303) | phys_bind("rigid", 1.0, 0.05, 0.25, "legs"),
   _hd[0],
   _hd[1],
   _hd[2],
