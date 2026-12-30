@@ -363,6 +363,7 @@ class TestDeformStampAndRenderSpeed(unittest.TestCase):
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 
+    @unittest.skipUnless(sys.platform == "darwin", "Metal GPU render requires macOS")
     def test_render_speed_under_3s_and_non_black(self) -> None:
         tmp = Path("/tmp/bob-runs/test-mat-pipe-render")
         shutil.rmtree(tmp, ignore_errors=True)
@@ -400,6 +401,7 @@ class TestDeformStampAndRenderSpeed(unittest.TestCase):
             with self.assertRaises(ValueError):
                 mat_pipe.validate_recipe(mat_pipe.parse_mat_pipe(bad))
 
+    @unittest.skipUnless(sys.platform == "darwin", "Metal GPU cooker requires macOS")
     def test_unified_cooker_multizone_pbr_bc7_glb_and_showcase(self) -> None:
         tmp = Path("/tmp/bob-runs/test-mat-cook-e2e")
         shutil.rmtree(tmp, ignore_errors=True)

@@ -7,6 +7,7 @@
 module forest_understory;
 
 import forest_render;
+import biome_recipe;
 import biome_props_shading;
 
 static const float FU_PI  = 3.14159265358979323846f;
@@ -353,8 +354,11 @@ public float4 fs_forest_prop(
     float3 N_geo = normalize(i.wn), V = normalize(u.camera_pos_exp.xyz - i.wp), L = normalize(u.light_dir_sun.xyz);
     if (arch < 4u && dot(N_geo, V) < 0.0f) N_geo = -N_geo;
 
+    BiomeRecipe forest_rec = {};
+    forest_rec.terrain_cover_rules = float4(0.62f, 0.85f, 1.00f, 0.88f);
+    forest_rec.particle_col_snow = float4(0.0f);
     PropShadeResult sr = eval_prop_surface(arch, i.wp, N_geo, V, i.root_alb,
-                                           i.part_uv, i.meta.z, i.meta.w, 42u,
+                                           i.part_uv, i.meta.z, i.meta.w, 42u, forest_rec,
                                            bark_t0, bark_t1, gran_t0, gran_t1, moss_t0, moss_t1, repSamp);
     // Deepen woodland dampness, micro-fracture contrast & moss on granite boulders
     if (arch == 7u) {

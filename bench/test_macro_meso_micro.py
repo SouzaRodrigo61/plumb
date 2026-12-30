@@ -37,7 +37,7 @@ from bake_impostor import read_png_rgba
 
 
 def find_slangc():
-    for c in (os.environ.get("SLANGC"), "/Users/rodrigosouza/.local/bin/slangc", shutil.which("slangc")):
+    for c in (os.environ.get("SLANGC"), os.path.expanduser("~/.local/bin/slangc"), shutil.which("slangc")):
         if c and Path(c).is_file():
             return str(c)
     return None

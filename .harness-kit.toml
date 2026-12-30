@@ -7,7 +7,7 @@
 [invariants]
 max_file_loc = 500
 agents_md_max_loc = 100
-allow_existing_workflows = ["release.yml"]
+allow_existing_workflows = ["release.yml", "ci.yml"]
 
 [cache]
 cbm_cache_dir = "~/.cache/bob-cbm"

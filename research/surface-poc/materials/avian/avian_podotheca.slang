@@ -10,7 +10,7 @@
 // License: MIT (100% clean-room). Targets: Metal MSL/AIR, SPIR-V 1.5, HLSL, CPU.
 // =============================================================================
 
-#include "../material_kit.slang"
+#include "../../material_kit.slang"
 
 MaterialEcoTraits defaultAvianPodothecaEcoTraits(uint seed = 42u) {
     MaterialEcoTraits eco = mk_default_eco_traits(seed);

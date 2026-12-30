@@ -1,0 +1,29 @@
+plumb
+=====
+
+This repository (`SouzaRodrigo61/plumb`) is an open-source standalone evolution of
+Bndrwe/bob (https://github.com/Bndrwe/bob), forked at base commit `689603988d`
+under the MIT License, preserving the full Git commit history.
+
+Upstream Attribution
+--------------------
+- Original project: Bndrwe/bob
+- Copyright (c) 2026 Andrew
+- License: MIT License (see LICENSE)
+- Base commit: 689603988d ("Benchmarks of Bob 1.3.2 against Sculta 0.5.1 and Blender")
+
+New & Evolved Work in plumb
+---------------------------
+- Copyright (c) 2026 Rodrigo Souza
+- Declarative `.mat.pipe` procedural material compiler (`research/surface-poc/mat_pipe/`)
+- Slang procedural material library (31 archetypes, multi-zone organic DSL, physical profiles)
+- Unified GPU material cooker (`mat_cook.py`), F_v4 BC7 texture pipeline, and `.glb`/PBR exporters
+- Blender shader node to Slang / MaterialX translator (`tools/blend_to_slang.py`)
+- Cross-API Slang shader interfaces (`ContactStamp`, `BiomeRecipe`) and research PoCs (`research/surface-poc/`)
+- Lightweight `plumb` CLI entrypoint (`./plumb`)
+
+License Boundary
+----------------
+All code and procedural assets in this repository are licensed under permissive
+licenses only: MIT, Apache-2.0, or CC0-1.0. No copyleft (GPL/LGPL/AGPL),
+non-commercial, or SMPL/SMPL-X assets or datasets are included.

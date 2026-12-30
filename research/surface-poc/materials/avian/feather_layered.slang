@@ -4,7 +4,7 @@
 // Targets: Metal MSL/AIR (macOS), Vulkan SPIR-V 1.5, D3D12 HLSL SM 6.0 (Windows).
 // =============================================================================
 #pragma once
-#include "../material_kit.slang"
+#include "../../material_kit.slang"
 
 MaterialEcoTraits defaultFeatherLayeredEcoTraits(uint seed) {
     MaterialEcoTraits e = mk_default_eco_traits(seed);

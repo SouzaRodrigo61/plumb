@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Verification suite for research/surface-poc/materials/avian_podotheca.slang (MIT).
+"""Verification suite for research/surface-poc/materials/avian/avian_podotheca.slang (MIT).
 
 Checks:
-  1. LOC budget (<= 360 LOC) & clean #include "../material_kit.slang".
+  1. LOC budget (<= 360 LOC) & clean #include "../../material_kit.slang".
   2. Cross-target Slang compilation: Metal MSL + AIR (macOS), SPIR-V 1.5,
      D3D12 HLSL SM 6.0, and CPU shader-sharedlib.
   3. Dense 64x64 grid evaluation of evalAvianPodotheca(uv, seed),
@@ -28,7 +28,7 @@ import subprocess
 from pathlib import Path
 
 SCRIPT_DIR = Path(__file__).resolve().parent.parent
-SLANG_SRC = SCRIPT_DIR / "materials" / "avian_podotheca.slang"
+SLANG_SRC = SCRIPT_DIR / "materials" / "avian" / "avian_podotheca.slang"
 TEMP_ROOT = Path(f"/tmp/bob-runs/avian_podotheca_verify_{os.getpid()}")
 
 HARNESS_SLANG = r"""
@@ -162,7 +162,7 @@ def compile_all_targets(work_dir: Path) -> Path:
     src_text = SLANG_SRC.read_text(encoding="utf-8")
     loc = len(src_text.splitlines())
     assert loc <= 360, f"avian_podotheca.slang exceeded 360 LOC budget ({loc} lines)"
-    assert '#include "../material_kit.slang"' in src_text, "Must include ../material_kit.slang"
+    assert '#include "../../material_kit.slang"' in src_text, "Must include ../../material_kit.slang"
     print(f"[1/4] Cross-target compilation (avian_podotheca.slang: {loc} LOC)...")
 
     harness_path = work_dir / "podotheca_harness.slang"

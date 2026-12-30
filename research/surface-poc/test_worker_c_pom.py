@@ -283,7 +283,7 @@ def find_tool(name: str, extra: tuple[str, ...] = ()) -> str | None:
 
 
 def verify_slang_compilation() -> dict:
-    slangc = find_tool("slangc", ("/Users/rodrigosouza/.local/bin/slangc",))
+    slangc = find_tool("slangc", (str(Path.home() / ".local" / "bin" / "slangc"),))
     if not slangc:
         raise RuntimeError("slangc not found")
     spirv_val, dxc = find_tool("spirv-val"), find_tool("dxc")

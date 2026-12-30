@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Verification suite for research/surface-poc/materials/feather_layered.slang (MIT).
+"""Verification suite for research/surface-poc/materials/avian/feather_layered.slang (MIT).
 
 Checks:
-  1. LOC budget (<= 380 LOC) & clean #include "../material_kit.slang".
+  1. LOC budget (<= 380 LOC) & clean #include "../../material_kit.slang".
   2. Cross-target Slang compilation: Metal MSL + AIR (macOS), SPIR-V 1.5,
      D3D12 HLSL SM 6.0, and CPU shader-sharedlib.
   3. Dense 64x64 grid evaluation of evalFeatherLayered(uv, seed),
@@ -33,7 +33,7 @@ import sys
 from pathlib import Path
 
 SCRIPT_DIR = Path(__file__).resolve().parent.parent
-SLANG_SRC = SCRIPT_DIR / "materials" / "feather_layered.slang"
+SLANG_SRC = SCRIPT_DIR / "materials" / "avian" / "feather_layered.slang"
 TEMP_ROOT = Path(f"/tmp/bob-runs/feather_layered_verify_{os.getpid()}")
 
 HARNESS_SLANG = r"""
@@ -187,7 +187,7 @@ def compile_all_targets(work_dir: Path) -> Path:
     src_text = SLANG_SRC.read_text(encoding="utf-8")
     loc = len(src_text.splitlines())
     assert loc <= 380, f"feather_layered.slang exceeded 380 LOC budget ({loc} lines)"
-    assert '#include "../material_kit.slang"' in src_text, "Must include ../material_kit.slang"
+    assert '#include "../../material_kit.slang"' in src_text, "Must include ../../material_kit.slang"
     assert "License: MIT" in src_text, "Missing MIT license header"
     print(f"[1/5] Cross-target compilation (feather_layered.slang: {loc} LOC)...")
 

@@ -39,7 +39,7 @@ EON_C2 = 2.0 / 3.0 - 28.0 / (15.0 * math.pi)
 
 
 def find_slangc():
-    for c in (os.environ.get("SLANGC"), "/Users/rodrigosouza/.local/bin/slangc", shutil.which("slangc")):
+    for c in (os.environ.get("SLANGC"), os.path.expanduser("~/.local/bin/slangc"), shutil.which("slangc")):
         if c and Path(c).is_file():
             return str(c)
     return None

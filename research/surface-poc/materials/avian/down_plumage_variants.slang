@@ -6,7 +6,7 @@
 // Piloerection [0..1]: 0.0=sleek (~10deg), 0.5=semi-erect (~35deg), 1.0=puffed (~70deg).
 // =============================================================================
 #pragma once
-#include "../material_kit.slang"
+#include "../../material_kit.slang"
 
 MaterialEcoTraits defaultDownPlumageVariantsEcoTraits(uint seed = 42u) {
     MaterialEcoTraits e = mk_default_eco_traits(seed);

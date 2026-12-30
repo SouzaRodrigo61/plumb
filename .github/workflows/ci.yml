@@ -1,0 +1,88 @@
+name: plumb CPU CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deterministic-cpu:
+    name: Deterministic Suite & Arch-Guard (Ubuntu CPU)
+    runs-on: ubuntu-latest
+    env:
+      SLANG_VERSION: "2026.24.2"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Slang compiler (slangc)
+        run: |
+          mkdir -p "$HOME/.local/opt/slang"
+          curl -fsSL "https://github.com/shader-slang/slang/releases/download/v${SLANG_VERSION}/slang-${SLANG_VERSION}-linux-x86_64.tar.gz" \
+            | tar -xz -C "$HOME/.local/opt/slang"
+          echo "$HOME/.local/opt/slang/bin" >> "$GITHUB_PATH"
+          echo "LD_LIBRARY_PATH=$HOME/.local/opt/slang/lib:${LD_LIBRARY_PATH:-}" >> "$GITHUB_ENV"
+          "$HOME/.local/opt/slang/bin/slangc" -v
+
+      - name: Verify plumb CLI & packed messages
+        run: |
+          ./plumb --version
+          ./plumb validate research/surface-poc/mat_pipe/catalog/fauna/galo_adulto_completo.mat.pipe
+          python3 tools/text/pack.py --check
+
+      - name: Run .mat.pipe deterministic & cross-API Slang suite
+        run: |
+          python3 research/surface-poc/tests/test_mat_pipe.py
+
+      - name: Run Blender-to-Slang & MaterialX suite
+        run: |
+          python3 bench/test_blend_to_slang.py
+
+      - name: Run Slang CPU shader-sharedlib PBR invariant suites
+        run: |
+          python3 research/surface-poc/tests/test_organic_skin_pores.py
+          python3 research/surface-poc/tests/test_avian_podotheca.py
+
+      - name: Verify forest_understory.slang cross-API compilation
+        run: |
+          mkdir -p /tmp/plumb-ci-forest
+          slangc research/surface-poc/forest/forest_understory.slang \
+            -I research/surface-poc -I research/surface-poc/materials \
+            -I research/surface-poc/biome -I research/surface-poc/forest \
+            -target metal -o /tmp/plumb-ci-forest/forest_understory.metal
+          slangc research/surface-poc/forest/forest_understory.slang \
+            -I research/surface-poc -I research/surface-poc/materials \
+            -I research/surface-poc/biome -I research/surface-poc/forest \
+            -target spirv -o /tmp/plumb-ci-forest/forest_understory.spv
+          slangc research/surface-poc/forest/forest_understory.slang \
+            -I research/surface-poc -I research/surface-poc/materials \
+            -I research/surface-poc/biome -I research/surface-poc/forest \
+            -target hlsl -entry fs_forest_prop -stage fragment \
+            -o /tmp/plumb-ci-forest/fs_forest_prop.hlsl
+          rm -rf /tmp/plumb-ci-forest
+
+      - name: Arch-guard & public hygiene checks
+        run: |
+          python3 - <<'PY'
+          import subprocess, sys
+          from pathlib import Path
+
+          mat_dir = Path("research/surface-poc/materials")
+          direct_files = [p for p in mat_dir.iterdir() if p.is_file()]
+          print(f"arch-guard: {mat_dir} direct files = {len(direct_files)} (limit <= 25)")
+          assert len(direct_files) <= 25, f"MAX_FILES_PER_DIR violation: {len(direct_files)} > 25"
+
+          r = subprocess.run(["git", "grep", "-n", "/Users/rodrigosouza"], capture_output=True, text=True)
+          assert r.returncode != 0 and not r.stdout.strip(), f"Local path leak found:\n{r.stdout}"
+          print("hygiene: 0 local path leaks")
+          PY

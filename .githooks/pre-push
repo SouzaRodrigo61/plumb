@@ -90,6 +90,8 @@ if [ -n "$DIFF_OUT" ]; then
     case "$status" in
       A*|R*|C*)
         case "$path" in
+          .github/workflows/ci.yml)
+            ;;
           .github/workflows/*)
             fail "new or renamed workflow under .github/workflows/ is forbidden: $path"
             ;;

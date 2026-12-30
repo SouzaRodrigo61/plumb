@@ -42,7 +42,7 @@ def _run_checked(cmd, *, cwd=None, env=None, label=""):
 
 
 def find_slangc():
-    for candidate in (os.environ.get("SLANGC"), "/Users/rodrigosouza/.local/bin/slangc", shutil.which("slangc")):
+    for candidate in (os.environ.get("SLANGC"), os.path.expanduser("~/.local/bin/slangc"), shutil.which("slangc")):
         if candidate and Path(candidate).is_file():
             return str(candidate)
     return None
@@ -69,7 +69,7 @@ def compile_slang_metallib(work: Path):
     slangc = find_slangc()
     if not slangc:
         if os.environ.get("BOB_REQUIRE_SLANG") == "1":
-            raise RuntimeError("slangc not found (expected /Users/rodrigosouza/.local/bin/slangc or on PATH)")
+            raise RuntimeError("slangc not found (set SLANGC, install to ~/.local/bin/slangc, or add to PATH)")
         print("WARN: slangc not found; falling back to embedded tools/metal/shaders/*.metal", file=sys.stderr)
         return None
 

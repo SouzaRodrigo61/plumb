@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Verification suite for research/surface-poc/materials/down_plumage_variants.slang (MIT).
+"""Verification suite for research/surface-poc/materials/avian/down_plumage_variants.slang (MIT).
 
 Checks:
-  1. LOC budget (<= 340 LOC), clean #include "../material_kit.slang", required exports.
+  1. LOC budget (<= 340 LOC), clean #include "../../material_kit.slang", required exports.
   2. Cross-target Slang compilation: Metal MSL + AIR (macOS), SPIR-V 1.5,
      D3D12 HLSL SM 6.0, and CPU shader-sharedlib.
   3. Default natal_down showcase PBR invariants (64x64 grid):
@@ -29,7 +29,7 @@ import subprocess
 from pathlib import Path
 
 SCRIPT_DIR = Path(__file__).resolve().parent.parent
-SLANG_SRC = SCRIPT_DIR / "materials" / "down_plumage_variants.slang"
+SLANG_SRC = SCRIPT_DIR / "materials" / "avian" / "down_plumage_variants.slang"
 TEMP_ROOT = Path(f"/tmp/bob-runs/down_plumage_variants_verify_{os.getpid()}")
 
 HARNESS_SLANG = r"""
@@ -164,7 +164,7 @@ def compile_all_targets(work_dir: Path) -> Path:
     src_text = SLANG_SRC.read_text(encoding="utf-8")
     loc = len(src_text.splitlines())
     assert loc <= 340, f"down_plumage_variants.slang exceeded 340 LOC budget ({loc} lines)"
-    assert '#include "../material_kit.slang"' in src_text, "Must include ../material_kit.slang"
+    assert '#include "../../material_kit.slang"' in src_text, "Must include ../../material_kit.slang"
     for sym in (
         "evalDownPlumageVariants(",
         "evalDownPlumageState(",

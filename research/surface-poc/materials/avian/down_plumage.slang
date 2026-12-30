@@ -11,7 +11,7 @@
 //   - evalDownPlumage(float2 uv, MaterialEcoTraits eco)
 // =============================================================================
 #pragma once
-#include "../material_kit.slang"
+#include "../../material_kit.slang"
 
 MaterialEcoTraits defaultDownPlumageEcoTraits(uint seed = 42u) {
     MaterialEcoTraits e = mk_default_eco_traits(seed);

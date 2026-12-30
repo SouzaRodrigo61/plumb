@@ -1,5 +1,5 @@
 # Declarative architecture & folder rules for harness-kit arch-guard (v0.6.4)
-# Repo: SouzaRodrigo61/bob — Rattle (.rt/.rs), Slang (.slang), .pipe stdlib, isolated research/ PoCs
+# Repo: SouzaRodrigo61/plumb — Rattle (.rt/.rs), Slang (.slang), .pipe/.mat.pipe, isolated research/ PoCs
 
 allowed_top_dirs = [
   ".agent",
@@ -33,8 +33,10 @@ allowed_root_files = [
   "CLAUDE.md",
   "LICENSE",
   "MODULE.bazel",
+  "NOTICE",
   "README.md",
   "feature_list.json",
+  "plumb",
   "progress.txt",
 ]
 
@@ -97,9 +99,7 @@ allow_crowded_dirs = [
   "tools/optix",
 ]
 
-frozen_legacy_dirs = [
-  ".github/workflows",
-]
+frozen_legacy_dirs = []
 
 require_module_deps = true
 

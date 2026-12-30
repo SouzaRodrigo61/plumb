@@ -1,6 +1,7 @@
 MIT License
 
-Copyright (c) 2026 Andrew
+Copyright (c) 2026 Andrew (Bndrwe/bob, base commit 689603988d)
+Copyright (c) 2026 Rodrigo Souza (plumb architecture, .mat.pipe compiler, F_v4/BC7 pipeline, and procedural material library)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
