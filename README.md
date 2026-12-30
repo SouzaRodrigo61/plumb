@@ -1,5 +1,7 @@
 # plumb
 
+[![plumb CPU CI](https://github.com/SouzaRodrigo61/plumb/actions/workflows/ci.yml/badge.svg)](https://github.com/SouzaRodrigo61/plumb/actions/workflows/ci.yml)
+
 **Procedural GPU material and asset engine in Slang (`.mat.pipe`, `F_v4` + BC7, PBR/GLB/USDZ export).**
 
 > **Attribution:** `plumb` is built upon and evolved from **[Bndrwe/bob](https://github.com/Bndrwe/bob)** (MIT License, base commit `689603988d`), preserving its full Git history. See [LICENSE](LICENSE) and [NOTICE](NOTICE) for copyright and licensing details.
